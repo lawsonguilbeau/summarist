@@ -236,8 +236,8 @@ export default function Home() {
 
       {/* Reviews Section */}
       <section id="reviews">
-        <div className="row">
-          <div className="container">
+        <div className="container">
+          <div className="row">
             <div className="section__title">What our members say</div>
             <div className="reviews__wrapper">
               <div className="review">

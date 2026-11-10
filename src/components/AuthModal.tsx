@@ -73,11 +73,30 @@ export default function AuthModal() {
 
   const handleGuestLogin = async () => {
     try {
-      await guestLogin();
+      // If guestLogin is defined in AuthContext, call it.
+      // Otherwise, sign in directly with test guest credentials:
+      if (guestLogin) {
+        await guestLogin();
+      } else {
+        await signInWithEmailAndPassword(auth, "guest@gmail.com", "guest123");
+      }
       closeAuthModal();
       navigate("/for-you");
     } catch (err: any) {
-      setError("Failed to sign in as guest.");
+      // Fallback if the guest account doesn't exist in Firebase Auth yet, try creating it automatically or show message
+      try {
+        await createUserWithEmailAndPassword(
+          auth,
+          "guest@gmail.com",
+          "guest123",
+        );
+        closeAuthModal();
+        navigate("/for-you");
+      } catch (createErr: any) {
+        setError(
+          "Failed to sign in as guest. Please ensure guest@gmail.com / guest123 is created in Firebase.",
+        );
+      }
     }
   };
 
