@@ -1,78 +1,61 @@
-# Vercel Link (https://advanced-internship-sigma.vercel.app/)
+# Summarist
 
-# React + TypeScript + Vite
+Summarist is a book-summary discovery and listening application built around a catalog of selected, recommended, and suggested books. It includes authentication, account preferences, a persistent library, audio playback, and subscription-plan screens.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live site:** [Summarist](https://advanced-internship-sigma.vercel.app/)
 
-Currently, two official plugins are available:
+## Project Overview & Screenshot/GIF
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Users can explore book recommendations, view book details, listen to summaries, manage a personal library, adjust account settings, and authenticate through email, Google, or a guest account. Book data is retrieved from Firebase Cloud Functions.
 
-## React Compiler
+<!-- Screenshot/GIF placeholder: Add an image or GIF here in a future update. -->
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Tech Stack
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- **Framework:** React 19
+- **Build tool:** Vite 8
+- **Routing/state:** React Router 7, Redux Toolkit
+- **Authentication/data:** Firebase
+- **Styling:** Tailwind CSS 4 and custom CSS
+- **Language:** TypeScript
+- **Node.js:** 20.19+ or 22.12+
+- **TypeScript version:** 6.0
 
-## Expanding the ESLint configuration
+## Prerequisites
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js 20.19+ or 22.12+
+- npm
+- Internet access
+- Firebase project credentials if replacing or extending authentication and data services
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. Clone the repository:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+   ```bash
+   git clone https://github.com/lawsonguilbeau/summarist.git
+   cd summarist
+   ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+2. Install dependencies:
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+   ```bash
+   npm install
+   ```
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open the URL printed by Vite, usually `http://localhost:5173`.
+
+## Available Scripts
+
+```bash
+npm run dev
+npm run build
+npm run preview
+npm run lint
 ```
